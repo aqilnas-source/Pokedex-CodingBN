@@ -1,16 +1,48 @@
-# React + Vite
+# My PokédeX
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A React app for browsing the Kanto Pokémon, building a team and comparing Pokémon.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+* Browse 151 Pokémon with search by name or number, a type filter and pages of 12
+* Build a team of up to 6 with no duplicates
+* View your team on its own page and remove members
+* See each Pokémon’s height, weight and primary type, with Previous and Next links
+* Compare two Pokémon: base stats, type matchups and level-up attacks
+* Play “Who’s That Pokémon?” with all 151 Pokémon
+* Save a trainer note about a chosen Pokémon
 
-## React Compiler
+Your team and trainer note are saved in your browser’s local storage.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## How to run it
 
-## Expanding the Oxlint configuration
+You need Node.js installed.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```bash
+npm install
+npm run dev
+```
+
+## Routes
+
+|Route|Page|
+|-|-|
+|`/`|Roster, team summary and trainer note|
+|`/team`|Your team|
+|`/pokemon/:id`|Details for one Pokémon|
+|`/compare`|Compare two Pokémon|
+|`/quiz`|Pokémon quiz|
+
+## Data source
+
+* Pokémon data: PokéAPI
+* Artwork: PokeAPI/sprites on GitHub
+
+An internet connection is needed to load the data and images.
+
+## Built with
+
+React, React Router, Tailwind CSS and Vite.
+
+
+
