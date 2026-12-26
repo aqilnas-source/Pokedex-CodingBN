@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+
+  --bg: light-dark(#fff, #16171d);
+  --text: light-dark(#6b6375, #9ca3af);
+  --text-h: light-dark(#08060d, #f3f4f6);
+  --border: light-dark(#e5e4e7, #2e303a);
+  --code-bg: light-dark(#f4f3ec, #1f2028);
+  --social-bg: light-dark(rgb(244 243 236 / 0.5), rgb(47 48 58 / 0.5));
+
+  --accent: light-dark(#aa3bff, #c084fc);
+  --accent-bg: color-mix(in srgb, var(--accent) 12%, transparent);
+  --accent-border: color-mix(in srgb, var(--accent) 50%, transparent);
+
+  --shadow:
+    0 10px 15px -3px light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.4)),
+    0 4px 6px -2px light-dark(rgb(0 0 0 / 0.05), rgb(0 0 0 / 0.25));
+
+  --sans: system-ui, "Segoe UI", Roboto, sans-serif;
+  --heading: var(--sans);
+  --mono: ui-monospace, Consolas, monospace;
+}
+
+@layer base {
+  :root {
+    font: 18px/1.45 var(--sans);
+    letter-spacing: 0.01em;
+    color: var(--text);
+    background: var(--bg);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (max-width: 1024px) {
+    :root {
+      font-size: 16px;
+    }
+  }
+
+  body {
+    margin: 0;
+  }
+
+  #root {
+    display: flex;
+    flex-direction: column;
+    width: min(1126px, 100%);
+    min-height: 100svh;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--heading);
+    font-weight: 500;
+    color: var(--text-h);
+    text-wrap: balance;
+  }
+
+  h1 {
+    margin-block: clamp(20px, 3vw, 32px);
+    font-size: clamp(36px, 5.5vw, 56px);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  h2 {
+    margin: 0 0 8px;
+    font-size: clamp(20px, 2.4vw, 24px);
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  code,
+  .counter {
+    display: inline-flex;
+    border-radius: 4px;
+    font-family: var(--mono);
+    color: var(--text-h);
+  }
+
+  code {
+    padding: 4px 8px;
+    font-size: 15px;
+    line-height: 1.35;
+    background: var(--code-bg);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  #social .button-icon {
+    filter: invert(1) brightness(2);
+  }
+}
